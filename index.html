@@ -8,12 +8,15 @@
     * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
     body { background: #f0f4f8; margin: 0; padding: 15px; color: #1e293b; }
     .container { max-width: 580px; margin: 0 auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); overflow: hidden; }
-    .header { position: relative; background: #0b2545; color: #ffffff; padding: 18px 20px; text-align: left; border-bottom: 4px solid #00a8e8; }
-    .header-left { display: flex; align-items: center; gap: 12px; padding-right: 78px; }
-    .logo-img { width: 64px; height: 64px; object-fit: contain; border-radius: 50%; background: #ffffff; padding: 4px; flex-shrink: 0; }
-    .header-text { text-align: left; }
-    .header-text h1 { margin: 0; font-size: 19px; letter-spacing: 0.4px; text-align: left; color: #ffffff; }
-    .header-text p { margin: 5px 0 0; font-size: 12.5px; color: #e2e8f0; text-align: left; line-height: 1.4; }
+    
+    /* Header: Logo on left, Headline & 2nd line perfectly centered & balanced */
+    .header { position: relative; background: #0b2545; color: #ffffff; padding: 38px 16px 20px; border-bottom: 4px solid #00a8e8; }
+    .header-inner { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .logo-img { width: 64px; height: 64px; object-fit: contain; border-radius: 50%; background: #ffffff; padding: 4px; flex-shrink: 0; border: 2px solid #38bdf8; }
+    .header-text { text-align: center; }
+    .header-text h1 { margin: 0; font-size: 19px; letter-spacing: 0.5px; text-align: center; color: #ffffff; line-height: 1.25; }
+    .header-text p { margin: 5px 0 0; font-size: 12.5px; color: #e2e8f0; text-align: center; line-height: 1.4; }
+
     .form-body { padding: 20px; }
     .input-group { margin-bottom: 14px; }
     .input-group label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
@@ -31,8 +34,10 @@
     .item-check { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; flex: 1; }
     .item-check input[type="checkbox"] { width: 20px; height: 20px; margin-top: 2px; accent-color: #0b2545; cursor: pointer; }
     .item-title { font-weight: 700; font-size: 15px; color: #0f172a; }
-    .item-prices { font-size: 12.5px; color: #475569; margin-top: 3px; }
-    .badge-bulk { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-weight: 600; font-size: 11px; }
+    .item-prices { font-size: 12.5px; color: #475569; margin-top: 4px; line-height: 1.6; }
+    .badge-bulk { background: #dcfce7; color: #166534; padding: 2px 6px; border-radius: 4px; font-weight: 600; font-size: 11px; display: inline-block; margin-top: 2px; }
+    .badge-bulk-200 { background: #dbeafe; color: #1e40af; padding: 2px 6px; border-radius: 4px; font-weight: 600; font-size: 11px; display: inline-block; margin-top: 2px; }
+    .badge-bulk-500 { background: #fef3c7; color: #92400e; padding: 2px 6px; border-radius: 4px; font-weight: 600; font-size: 11px; display: inline-block; margin-top: 2px; }
     .badge-oos { background: #fee2e2; color: #991b1b; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; margin-left: 6px; }
     .badge-instock { background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 11px; }
     .qty-box { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #cbd5e1; align-items: center; justify-content: space-between; gap: 10px; }
@@ -47,7 +52,7 @@
     .footer { text-align: center; padding: 12px; font-size: 12px; color: #64748b; background: #f8fafc; border-top: 1px solid #e2e8f0; }
 
     /* Admin & Modal Styles */
-    .btn-login-top { position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.15); color: #ffffff; border: 1px solid rgba(255,255,255,0.4); padding: 5px 11px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn-login-top { position: absolute; top: 10px; right: 12px; background: rgba(255,255,255,0.15); color: #ffffff; border: 1px solid rgba(255,255,255,0.4); padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: 0.2s; }
     .btn-login-top:hover { background: #00a8e8; border-color: #00a8e8; }
     .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 999; align-items: center; justify-content: center; padding: 15px; }
     .modal-overlay.show { display: flex; }
@@ -67,7 +72,9 @@
     .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
     .admin-tab-btn { flex: 1; padding: 10px; border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; font-weight: 700; border-radius: 8px; cursor: pointer; font-size: 14px; }
     .admin-tab-btn.active { background: #0b2545; color: #ffffff; border-color: #0b2545; }
-    .admin-card { border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 10px; background: #f8fafc; }
+    .admin-card { border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 12px; margin-bottom: 12px; background: #f8fafc; }
+    .cat-pill { display: inline-flex; align-items: center; gap: 6px; background: #ffffff; border: 1.5px solid #cbd5e1; padding: 5px 10px; border-radius: 20px; font-size: 12.5px; font-weight: 600; margin: 3px; }
+    .cat-pill button { border: none; background: none; cursor: pointer; font-size: 12px; padding: 0 2px; }
     .order-card { border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 14px; margin-bottom: 12px; background: #ffffff; }
     .order-card.delivered { border-left: 5px solid #16a34a; background: #f0fdf4; }
     .order-card.cancelled { border-left: 5px solid #dc2626; background: #fef2f2; }
@@ -96,6 +103,7 @@
     .btn-backup:hover { background: #1e40af; }
     .btn-restore { flex: 1; min-width: 140px; background: #0f766e; color: #ffffff; border: none; padding: 9px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
     .btn-restore:hover { background: #115e59; }
+    .optional-tier-row { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
   </style>
 </head>
 <body>
@@ -103,8 +111,8 @@
 <div class="container">
   <div class="header">
     <button type="button" class="btn-login-top" id="topAuthBtn" onclick="openLoginModal()">🔐 Login</button>
-    <div class="header-left">
-      <img id="brandLogoImg" src="logo.png" alt="Yenuflex Logo" class="logo-img" onerror="this.style.display='none'" />
+    <div class="header-inner">
+      <img id="brandLogoImg" src="logo.png" alt="Yenuflex Logo" class="logo-img" onerror="handleLogoError(this)" />
       <div class="header-text">
         <h1>YENUFLEX RUBBER PRODUCTS</h1>
         <p>Degawaththa, Dompe | 📞 071 597 0549 / 071 709 6503</p>
@@ -125,15 +133,10 @@
     </div>
 
     <div class="note">
-      💡 ඔබට අවශ්‍ය අයිතම (Items) තෝරා ප්‍රමාණය (Qty) ඇතුළත් කරන්න. <strong>Qty 100 හෝ ඊට වැඩි</strong> නම් විශේෂ තොග මිල ඉබේම ගණනය වේ.
+      💡 ඔබට අවශ්‍ය අයිතම (Items) තෝරා ප්‍රමාණය (Qty) ඇතුළත් කරන්න. <strong>Qty 100 හෝ ඊට වැඩි</strong> (සහ 200+/500+ තොග මිල ඇති අයිතම සඳහා) විශේෂ තොග මිල ඉබේම ගණනය වේ.
     </div>
 
-    <div class="filter-bar" id="filterBar">
-      <button type="button" class="filter-btn active" onclick="setCategory('ALL', this)">All Items</button>
-      <button type="button" class="filter-btn" onclick="setCategory('BAJAJ', this)">Bajaj</button>
-      <button type="button" class="filter-btn" onclick="setCategory('TVS', this)">TVS</button>
-      <button type="button" class="filter-btn" onclick="setCategory('VEHICLE', this)">Vehicle / Universal</button>
-    </div>
+    <div class="filter-bar" id="filterBar"></div>
 
     <div id="itemsList"></div>
 
@@ -159,19 +162,28 @@
       <button type="button" class="admin-tab-btn" id="tabReportBtn" onclick="switchAdminTab('report')">📊 Orders Report</button>
     </div>
 
-    <!-- TAB 1: ADD / EDIT ITEMS -->
+    <!-- TAB 1: MANAGE CATEGORIES & ITEMS -->
     <div id="adminManageSection">
+      <!-- CATEGORY MANAGEMENT -->
+      <div class="admin-card">
+        <h4 style="margin:0 0 10px; color:#0b2545;" id="catFormTitle">🗂️ Manage Categories</h4>
+        <input type="hidden" id="editCategoryOldName" />
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input type="text" id="adminCatNameInput" placeholder="නව Category නම (උදා: HONDA)" style="flex:1; padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:14px;" />
+          <button type="button" class="btn-primary" style="flex:0 0 auto; padding:8px 14px;" onclick="saveCategoryItem()">Save</button>
+          <button type="button" class="btn-secondary" id="cancelCatEditBtn" style="display:none; flex:0 0 auto; padding:8px 10px;" onclick="resetCategoryForm()">Cancel</button>
+        </div>
+        <div id="adminCategoriesList"></div>
+      </div>
+
+      <!-- ITEM MANAGEMENT -->
       <div class="admin-card">
         <h4 style="margin:0 0 10px; color:#0b2545;" id="itemFormTitle">➕ Add New Item</h4>
         <input type="hidden" id="editItemId" />
         <input type="hidden" id="editItemInStock" value="true" />
         <div class="input-group">
           <label>Category</label>
-          <select id="adminItemCat">
-            <option value="BAJAJ">BAJAJ</option>
-            <option value="TVS">TVS</option>
-            <option value="VEHICLE">VEHICLE</option>
-          </select>
+          <select id="adminItemCat"></select>
         </div>
         <div class="input-group">
           <label>Item Name</label>
@@ -187,19 +199,36 @@
             <input type="number" id="adminItemBulk" placeholder="155" />
           </div>
         </div>
-        <div class="btn-row" style="margin-top:5px;">
+
+        <!-- Optional 200+ & 500+ Bulk Prices -->
+        <div class="optional-tier-row">
+          <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="chkEnable200" onchange="toggleOptionalTierInput(200)" />
+            200+ Bulk Price (Rs.) එකතු කරන්න (Optional)
+          </label>
+          <div id="boxPrice200" style="display:none; margin-top:8px;">
+            <input type="number" id="adminItemBulk200" placeholder="200+ Qty මිල (Rs.)" style="width:100%; padding:8px; border:1.5px solid #cbd5e1; border-radius:6px;" />
+          </div>
+        </div>
+
+        <div class="optional-tier-row">
+          <label style="display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; cursor:pointer;">
+            <input type="checkbox" id="chkEnable500" onchange="toggleOptionalTierInput(500)" />
+            500+ Bulk Price (Rs.) එකතු කරන්න (Optional)
+          </label>
+          <div id="boxPrice500" style="display:none; margin-top:8px;">
+            <input type="number" id="adminItemBulk500" placeholder="500+ Qty මිල (Rs.)" style="width:100%; padding:8px; border:1.5px solid #cbd5e1; border-radius:6px;" />
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-top:8px;">
           <button type="button" class="btn-primary" onclick="saveProductItem()">💾 Save Item</button>
           <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;" onclick="resetProductForm()">Cancel Edit</button>
         </div>
       </div>
 
       <!-- Admin Category Filter Bar -->
-      <div class="filter-bar" id="adminFilterBar">
-        <button type="button" class="filter-btn active" onclick="setAdminCategory('ALL', this)">All Items</button>
-        <button type="button" class="filter-btn" onclick="setAdminCategory('BAJAJ', this)">Bajaj</button>
-        <button type="button" class="filter-btn" onclick="setAdminCategory('TVS', this)">TVS</button>
-        <button type="button" class="filter-btn" onclick="setAdminCategory('VEHICLE', this)">Vehicle / Universal</button>
-      </div>
+      <div class="filter-bar" id="adminFilterBar"></div>
 
       <div id="adminItemsList"></div>
     </div>
@@ -295,6 +324,7 @@
 <div class="modal-overlay" id="deliveryModal">
   <div class="modal-box">
     <h3>🚚 Delivery Date ඇතුළත් කරන්න</h3>
+    <p style="font-size:12.5px; color:#b45309; margin:0 0 12px;">⚠️ Delivered ලෙස තහවුරු කළ පසු නැවත මෙම ඇණවුම වෙනස් (Edit) කළ නොහැක.</p>
     <input type="hidden" id="deliveryOrderId" />
     <div class="input-group">
       <label>Delivered Date *</label>
@@ -329,11 +359,11 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
 <script>
-  const WHATSAPP_NUMBER = "94715970549"; // ඔබේ WhatsApp අංකය
+  const WHATSAPP_NUMBER = "94717096503"; // WhatsApp අංකය (0717096503)
   const ADMIN_EMAIL = "yenuflexrubberproducts@gmail.com";
   const ADMIN_PASS = "Admin@Lahiru";
 
-  // https://www.base64-image.de/ මගින් ලබාගන්නා Base64 logo string එක මෙහි ඇතුළත් කරන්න
+  // ඔබේ Base64 Logo string එක මෙහි paste කළ හැක (නැතහොත් repo එකේ ඇති logo.png ස්වයංක්‍රීයව load වේ)
   const BASE64_LOGO_DATA = "";
 
   // Firebase Project Config
@@ -347,11 +377,22 @@
     appId: "1:418053569285:web:7ee3d18425c77269aad56c"
   };
 
+  function handleLogoError(imgEl) {
+    // logo.png නොමැති නම් පැහැදිලි YF emblem SVG logo එකක් පෙන්වයි
+    const svgFallback = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="38" fill="#0b2545" stroke="#00a8e8" stroke-width="4"/>
+        <text x="40" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="bold" fill="#ffffff" text-anchor="middle">YF</text>
+      </svg>`
+    );
+    imgEl.onerror = null;
+    imgEl.src = svgFallback;
+  }
+
   function applyBase64Logo() {
     const logoEl = document.getElementById("brandLogoImg");
     if (BASE64_LOGO_DATA && BASE64_LOGO_DATA.startsWith("data:image/")) {
       logoEl.src = BASE64_LOGO_DATA;
-      logoEl.style.display = "block";
     }
   }
   applyBase64Logo();
@@ -366,24 +407,32 @@
     db = firebase.database();
   }
 
+  const defaultCategories = ["BAJAJ", "TVS", "VEHICLE"];
+
   const defaultProducts = [
     // BAJAJ ITEMS
-    { id: 1, category: "BAJAJ", name: "Dust Cap - Handle (Bajaj Discover 125M)", price: 165, bulkPrice: 155, inStock: true },
-    { id: 2, category: "BAJAJ", name: "Motorcycle Mud Flap (Bajaj)", price: 165, bulkPrice: 150, inStock: true },
-    { id: 3, category: "BAJAJ", name: "Damper Handle Mount (Upper & Lower Set)", price: 260, bulkPrice: 250, inStock: true },
-    { id: 4, category: "BAJAJ", name: "Oil Filter O-Ring (Part No: 39167121)", price: 155, bulkPrice: 140, inStock: true },
+    { id: 1, category: "BAJAJ", name: "Dust Cap - Handle (Bajaj Discover 125M)", price: 165, bulkPrice: 155, bulkPrice200: null, bulkPrice500: null, inStock: true },
+    { id: 2, category: "BAJAJ", name: "Motorcycle Mud Flap (Bajaj)", price: 165, bulkPrice: 150, bulkPrice200: null, bulkPrice500: null, inStock: true },
+    { id: 3, category: "BAJAJ", name: "Damper Handle Mount (Upper & Lower Set)", price: 260, bulkPrice: 250, bulkPrice200: null, bulkPrice500: null, inStock: true },
+    { id: 4, category: "BAJAJ", name: "Oil Filter O-Ring (Part No: 39167121)", price: 155, bulkPrice: 140, bulkPrice200: null, bulkPrice500: null, inStock: true },
 
     // TVS ITEMS
-    { id: 5, category: "TVS", name: "Motorcycle Mud Flap (TVS)", price: 165, bulkPrice: 150, inStock: true },
-    { id: 6, category: "TVS", name: "TVS Handle / Rubber Bush Set (මිල වෙනස් කරන්න)", price: 180, bulkPrice: 165, inStock: true },
+    { id: 5, category: "TVS", name: "Motorcycle Mud Flap (TVS)", price: 165, bulkPrice: 150, bulkPrice200: null, bulkPrice500: null, inStock: true },
+    { id: 6, category: "TVS", name: "TVS Handle / Rubber Bush Set (මිල වෙනස් කරන්න)", price: 180, bulkPrice: 165, bulkPrice200: null, bulkPrice500: null, inStock: true },
 
     // VEHICLE / OTHER MOTORCYCLE ITEMS
-    { id: 7, category: "VEHICLE", name: "Chain Guard Rubber Cap", price: 70, bulkPrice: 65, inStock: true },
-    { id: 8, category: "VEHICLE", name: "Stepped Grommet / Vehicle Rubber Bush (මිල වෙනස් කරන්න)", price: 90, bulkPrice: 80, inStock: true }
+    { id: 7, category: "VEHICLE", name: "Chain Guard Rubber Cap", price: 70, bulkPrice: 65, bulkPrice200: null, bulkPrice500: null, inStock: true },
+    { id: 8, category: "VEHICLE", name: "Stepped Grommet / Vehicle Rubber Bush (මිල වෙනස් කරන්න)", price: 90, bulkPrice: 80, bulkPrice200: null, bulkPrice500: null, inStock: true }
   ];
 
+  let categories = JSON.parse(localStorage.getItem("yenuflex_categories")) || defaultCategories;
   let products = JSON.parse(localStorage.getItem("yenuflex_products")) || defaultProducts;
-  products = products.map(p => ({ ...p, inStock: p.inStock !== false }));
+  products = products.map(p => ({
+    ...p,
+    bulkPrice200: p.bulkPrice200 !== undefined ? p.bulkPrice200 : null,
+    bulkPrice500: p.bulkPrice500 !== undefined ? p.bulkPrice500 : null,
+    inStock: p.inStock !== false
+  }));
 
   let customerOrders = JSON.parse(localStorage.getItem("yenuflex_orders")) || [];
   let isAdminLoggedIn = false;
@@ -391,6 +440,19 @@
   let activeCategory = "ALL";
   let activeAdminCategory = "ALL";
   const selectedState = {};
+
+  function getUnitPriceForQty(product, qty) {
+    if (qty >= 500 && product.bulkPrice500 !== null && product.bulkPrice500 !== "" && !isNaN(Number(product.bulkPrice500))) {
+      return Number(product.bulkPrice500);
+    }
+    if (qty >= 200 && product.bulkPrice200 !== null && product.bulkPrice200 !== "" && !isNaN(Number(product.bulkPrice200))) {
+      return Number(product.bulkPrice200);
+    }
+    if (qty >= 100) {
+      return Number(product.bulkPrice);
+    }
+    return Number(product.price);
+  }
 
   function syncSelectedState() {
     products.forEach(p => {
@@ -403,6 +465,13 @@
     });
   }
   syncSelectedState();
+
+  function saveCategoriesToStorage() {
+    localStorage.setItem("yenuflex_categories", JSON.stringify(categories));
+    if (db && isAdminLoggedIn) {
+      db.ref("categories").set(categories);
+    }
+  }
 
   function saveProductsToStorage() {
     localStorage.setItem("yenuflex_products", JSON.stringify(products));
@@ -418,10 +487,28 @@
   function initFirebaseListeners() {
     if (!db) return;
 
+    db.ref("categories").on("value", (snapshot) => {
+      const val = snapshot.val();
+      if (Array.isArray(val) && val.length > 0) {
+        categories = val;
+        localStorage.setItem("yenuflex_categories", JSON.stringify(categories));
+        renderCategoryUI();
+        renderItems();
+        if (isAdminLoggedIn) renderAdminItems();
+      } else if (val === null && isAdminLoggedIn) {
+        db.ref("categories").set(categories);
+      }
+    });
+
     db.ref("products").on("value", (snapshot) => {
       const val = snapshot.val();
       if (Array.isArray(val) && val.length > 0) {
-        products = val.map(p => ({ ...p, inStock: p.inStock !== false }));
+        products = val.map(p => ({
+          ...p,
+          bulkPrice200: p.bulkPrice200 !== undefined ? p.bulkPrice200 : null,
+          bulkPrice500: p.bulkPrice500 !== undefined ? p.bulkPrice500 : null,
+          inStock: p.inStock !== false
+        }));
         localStorage.setItem("yenuflex_products", JSON.stringify(products));
         syncSelectedState();
         renderItems();
@@ -444,7 +531,6 @@
         customerOrders = list.sort((a, b) => (b.id || 0) - (a.id || 0));
       }
       saveOrdersToStorage();
-      populateYearDropdown();
       renderOrdersReport();
     }, (err) => {
       console.error("Orders read error:", err);
@@ -466,6 +552,140 @@
     });
   }
 
+  // ==================== DYNAMIC CATEGORY RENDERING ====================
+  function renderCategoryUI() {
+    // 1. Customer Filter Bar
+    const filterBar = document.getElementById("filterBar");
+    filterBar.innerHTML = `<button type="button" class="filter-btn ${activeCategory === "ALL" ? "active" : ""}" onclick="setCategory('ALL', this)">All Items</button>`;
+    categories.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `filter-btn ${activeCategory === cat ? "active" : ""}`;
+      btn.innerText = cat;
+      btn.onclick = function() { setCategory(cat, this); };
+      filterBar.appendChild(btn);
+    });
+
+    // 2. Admin Filter Bar
+    const adminFilterBar = document.getElementById("adminFilterBar");
+    if (adminFilterBar) {
+      adminFilterBar.innerHTML = `<button type="button" class="filter-btn ${activeAdminCategory === "ALL" ? "active" : ""}" onclick="setAdminCategory('ALL', this)">All Items</button>`;
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `filter-btn ${activeAdminCategory === cat ? "active" : ""}`;
+        btn.innerText = cat;
+        btn.onclick = function() { setAdminCategory(cat, this); };
+        adminFilterBar.appendChild(btn);
+      });
+    }
+
+    // 3. Admin Add/Edit Item Select Dropdown
+    const adminCatSelect = document.getElementById("adminItemCat");
+    if (adminCatSelect) {
+      const prevVal = adminCatSelect.value;
+      adminCatSelect.innerHTML = "";
+      categories.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.innerText = cat;
+        adminCatSelect.appendChild(opt);
+      });
+      if (categories.includes(prevVal)) adminCatSelect.value = prevVal;
+    }
+
+    // 4. Admin Categories List Pills
+    const adminCatList = document.getElementById("adminCategoriesList");
+    if (adminCatList) {
+      adminCatList.innerHTML = "";
+      categories.forEach(cat => {
+        const pill = document.createElement("span");
+        pill.className = "cat-pill";
+        pill.innerHTML = `
+          <span>${cat}</span>
+          <button type="button" title="Edit Category" onclick="editCategoryItem('${cat.replace(/'/g, "\\'")}')">✏️</button>
+          <button type="button" title="Delete Category" onclick="deleteCategoryItem('${cat.replace(/'/g, "\\'")}')">🗑️</button>
+        `;
+        adminCatList.appendChild(pill);
+      });
+    }
+  }
+
+  function saveCategoryItem() {
+    if (!isAdminLoggedIn) return;
+    const oldName = document.getElementById("editCategoryOldName").value.trim();
+    const newName = document.getElementById("adminCatNameInput").value.trim().toUpperCase();
+
+    if (!newName) {
+      alert("කරුණාකර Category නම ඇතුළත් කරන්න.");
+      return;
+    }
+
+    if (oldName) {
+      if (oldName !== newName && categories.includes(newName)) {
+        alert("මෙම Category නම දැනටමත් පවතී.");
+        return;
+      }
+      categories = categories.map(c => (c === oldName ? newName : c));
+      products = products.map(p => (p.category === oldName ? { ...p, category: newName } : p));
+      if (activeCategory === oldName) activeCategory = newName;
+      if (activeAdminCategory === oldName) activeAdminCategory = newName;
+    } else {
+      if (categories.includes(newName)) {
+        alert("මෙම Category නම දැනටමත් පවතී.");
+        return;
+      }
+      categories.push(newName);
+    }
+
+    saveCategoriesToStorage();
+    saveProductsToStorage();
+    resetCategoryForm();
+    renderCategoryUI();
+    renderAdminItems();
+    renderItems();
+  }
+
+  function editCategoryItem(catName) {
+    if (!isAdminLoggedIn) return;
+    document.getElementById("editCategoryOldName").value = catName;
+    document.getElementById("adminCatNameInput").value = catName;
+    document.getElementById("catFormTitle").innerText = "✏️ Edit Category";
+    document.getElementById("cancelCatEditBtn").style.display = "inline-block";
+  }
+
+  function deleteCategoryItem(catName) {
+    if (!isAdminLoggedIn) return;
+    if (categories.length <= 1) {
+      alert("අවම වශයෙන් එක් Category එකක් හෝ තිබිය යුතුය.");
+      return;
+    }
+    const itemsInCat = products.filter(p => p.category === catName).length;
+    const msg = itemsInCat > 0
+      ? `"${catName}" category එක delete කළහොත් එහි ඇති items (${itemsInCat}) ද ඉවත් වේ. ඉදිරියට යන්නද?`
+      : `"${catName}" category එක delete කිරීමට අවශ්‍යද?`;
+
+    if (!confirm(msg)) return;
+
+    categories = categories.filter(c => c !== catName);
+    products = products.filter(p => p.category !== catName);
+    if (activeCategory === catName) activeCategory = "ALL";
+    if (activeAdminCategory === catName) activeAdminCategory = "ALL";
+
+    saveCategoriesToStorage();
+    saveProductsToStorage();
+    renderCategoryUI();
+    renderAdminItems();
+    renderItems();
+  }
+
+  function resetCategoryForm() {
+    document.getElementById("editCategoryOldName").value = "";
+    document.getElementById("adminCatNameInput").value = "";
+    document.getElementById("catFormTitle").innerText = "🗂️ Manage Categories";
+    document.getElementById("cancelCatEditBtn").style.display = "none";
+  }
+
   function setCategory(cat, btnEl) {
     activeCategory = cat;
     document.querySelectorAll("#filterBar .filter-btn").forEach(b => b.classList.remove("active"));
@@ -484,9 +704,8 @@
     const itemsList = document.getElementById("itemsList");
     itemsList.innerHTML = "";
 
-    const categoriesToShow = activeCategory === "ALL"
-      ? ["BAJAJ", "TVS", "VEHICLE"]
-      : [activeCategory];
+    const allCats = [...new Set([...categories, ...products.map(p => p.category)])];
+    const categoriesToShow = activeCategory === "ALL" ? allCats : [activeCategory];
 
     const categoryLabels = {
       BAJAJ: "Bajaj Motorcycle Items",
@@ -508,6 +727,14 @@
         const state = selectedState[p.id] || { checked: false, qty: 10 };
         const isChecked = !isOutOfStock && state.checked;
 
+        let extraBadges = "";
+        if (p.bulkPrice200 !== null && p.bulkPrice200 !== "" && !isNaN(Number(p.bulkPrice200))) {
+          extraBadges += ` <span class="badge-bulk-200">200+ Qty: Rs. ${p.bulkPrice200}</span>`;
+        }
+        if (p.bulkPrice500 !== null && p.bulkPrice500 !== "" && !isNaN(Number(p.bulkPrice500))) {
+          extraBadges += ` <span class="badge-bulk-500">500+ Qty: Rs. ${p.bulkPrice500}</span>`;
+        }
+
         const card = document.createElement("div");
         card.className = `item-card ${isChecked ? "active" : ""} ${isOutOfStock ? "out-of-stock" : ""}`;
         card.id = `card-${p.id}`;
@@ -523,7 +750,7 @@
                 </div>
                 <div class="item-prices">
                   සාමාන්‍ය මිල: <strong>Rs. ${p.price}</strong> |
-                  <span class="badge-bulk">100+ Qty: Rs. ${p.bulkPrice}</span>
+                  <span class="badge-bulk">100+ Qty: Rs. ${p.bulkPrice}</span>${extraBadges}
                 </div>
               </div>
             </label>
@@ -573,7 +800,7 @@
 
       if (p.inStock && state && state.checked) {
         const qty = Math.max(0, parseInt(state.qty) || 0);
-        const unitPrice = qty >= 100 ? p.bulkPrice : p.price;
+        const unitPrice = getUnitPriceForQty(p, qty);
         const lineTotal = qty * unitPrice;
         grandTotal += lineTotal;
 
@@ -605,7 +832,7 @@
       const state = selectedState[p.id];
       const qty = state ? (parseInt(state.qty) || 0) : 0;
       if (p.inStock && state && state.checked && qty > 0) {
-        const unitPrice = qty >= 100 ? p.bulkPrice : p.price;
+        const unitPrice = getUnitPriceForQty(p, qty);
         const lineTotal = qty * unitPrice;
         grandTotal += lineTotal;
         orderLines.push(`• *${p.name}*\n  Qty: ${qty} × Rs. ${unitPrice} = Rs. ${lineTotal.toLocaleString()}`);
@@ -677,6 +904,7 @@
     const pass = document.getElementById("loginPassword").value;
 
     if (email !== ADMIN_EMAIL || pass !== ADMIN_PASS) {
+      document.getElementById("loginError").innerText = "❌ වැරදි Email හෝ Password එකකි!";
       document.getElementById("loginError").style.display = "block";
       return;
     }
@@ -721,10 +949,13 @@
     document.getElementById("adminBackupSection").style.display = allowedAdmin ? "block" : "none";
 
     if (allowedAdmin) {
+      renderCategoryUI();
       renderAdminItems();
       populateYearDropdown();
+      setDefaultCurrentYearMonth();
       renderOrdersReport();
     } else {
+      renderCategoryUI();
       renderItems();
     }
   }
@@ -737,11 +968,24 @@
     document.getElementById("adminReportSection").style.display = tab === "report" ? "block" : "none";
     if (tab === "report") {
       populateYearDropdown();
+      setDefaultCurrentYearMonth();
       renderOrdersReport();
     }
   }
 
-  // ==================== ADMIN ITEM MANAGEMENT ====================
+  // ==================== ADMIN ITEM MANAGEMENT (WITH 200+ & 500+) ====================
+  function toggleOptionalTierInput(tier) {
+    if (tier === 200) {
+      const checked = document.getElementById("chkEnable200").checked;
+      document.getElementById("boxPrice200").style.display = checked ? "block" : "none";
+      if (!checked) document.getElementById("adminItemBulk200").value = "";
+    } else if (tier === 500) {
+      const checked = document.getElementById("chkEnable500").checked;
+      document.getElementById("boxPrice500").style.display = checked ? "block" : "none";
+      if (!checked) document.getElementById("adminItemBulk500").value = "";
+    }
+  }
+
   function renderAdminItems() {
     const container = document.getElementById("adminItemsList");
     container.innerHTML = "";
@@ -756,6 +1000,14 @@
     }
 
     filtered.forEach(p => {
+      let tierText = `Price: Rs. ${p.price} | 100+: Rs. ${p.bulkPrice}`;
+      if (p.bulkPrice200 !== null && p.bulkPrice200 !== "" && !isNaN(Number(p.bulkPrice200))) {
+        tierText += ` | 200+: Rs. ${p.bulkPrice200}`;
+      }
+      if (p.bulkPrice500 !== null && p.bulkPrice500 !== "" && !isNaN(Number(p.bulkPrice500))) {
+        tierText += ` | 500+: Rs. ${p.bulkPrice500}`;
+      }
+
       const div = document.createElement("div");
       div.className = "admin-card";
       div.style.display = "flex";
@@ -771,7 +1023,7 @@
             ? `<span class="badge-instock">In Stock</span>`
             : `<span class="badge-oos">Out of Stock</span>`}
           <div style="font-weight:700; font-size:14px; margin-top:2px;">${p.name}</div>
-          <div style="font-size:12px; color:#475569;">Price: Rs. ${p.price} | 100+ Bulk: Rs. ${p.bulkPrice}</div>
+          <div style="font-size:12px; color:#475569;">${tierText}</div>
         </div>
         <div style="display:flex; gap:6px; flex-shrink:0; flex-wrap:wrap;">
           <button type="button" class="btn-stock ${!p.inStock ? "oos" : ""}" onclick="toggleStockStatus(${p.id})">
@@ -807,19 +1059,35 @@
     const bulkPrice = parseFloat(document.getElementById("adminItemBulk").value);
     const currentStock = document.getElementById("editItemInStock").value !== "false";
 
+    const enable200 = document.getElementById("chkEnable200").checked;
+    const raw200 = parseFloat(document.getElementById("adminItemBulk200").value);
+    const bulkPrice200 = enable200 && !isNaN(raw200) ? raw200 : null;
+
+    const enable500 = document.getElementById("chkEnable500").checked;
+    const raw500 = parseFloat(document.getElementById("adminItemBulk500").value);
+    const bulkPrice500 = enable500 && !isNaN(raw500) ? raw500 : null;
+
     if (!name || isNaN(price) || isNaN(bulkPrice)) {
-      alert("කරුණාකර සියලුම විස්තර නිවැරදිව ඇතුළත් කරන්න.");
+      alert("කරුණාකර Item Name, Normal Price සහ 100+ Bulk Price නිවැරදිව ඇතුළත් කරන්න.");
+      return;
+    }
+    if (enable200 && isNaN(raw200)) {
+      alert("කරුණාකර 200+ Bulk Price මිල ඇතුළත් කරන්න (නැතහොත් checkbox එක ඉවත් කරන්න).");
+      return;
+    }
+    if (enable500 && isNaN(raw500)) {
+      alert("කරුණාකර 500+ Bulk Price මිල ඇතුළත් කරන්න (නැතහොත් checkbox එක ඉවත් කරන්න).");
       return;
     }
 
     if (editId) {
       const idx = products.findIndex(p => p.id == editId);
       if (idx > -1) {
-        products[idx] = { id: Number(editId), category, name, price, bulkPrice, inStock: currentStock };
+        products[idx] = { id: Number(editId), category, name, price, bulkPrice, bulkPrice200, bulkPrice500, inStock: currentStock };
       }
     } else {
       const newId = products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
-      products.push({ id: newId, category, name, price, bulkPrice, inStock: true });
+      products.push({ id: newId, category, name, price, bulkPrice, bulkPrice200, bulkPrice500, inStock: true });
     }
 
     saveProductsToStorage();
@@ -839,6 +1107,17 @@
     document.getElementById("adminItemName").value = item.name;
     document.getElementById("adminItemPrice").value = item.price;
     document.getElementById("adminItemBulk").value = item.bulkPrice;
+
+    const has200 = item.bulkPrice200 !== null && item.bulkPrice200 !== "" && !isNaN(Number(item.bulkPrice200));
+    document.getElementById("chkEnable200").checked = has200;
+    document.getElementById("boxPrice200").style.display = has200 ? "block" : "none";
+    document.getElementById("adminItemBulk200").value = has200 ? item.bulkPrice200 : "";
+
+    const has500 = item.bulkPrice500 !== null && item.bulkPrice500 !== "" && !isNaN(Number(item.bulkPrice500));
+    document.getElementById("chkEnable500").checked = has500;
+    document.getElementById("boxPrice500").style.display = has500 ? "block" : "none";
+    document.getElementById("adminItemBulk500").value = has500 ? item.bulkPrice500 : "";
+
     document.getElementById("itemFormTitle").innerText = "✏️ Edit Item";
     document.getElementById("cancelEditBtn").style.display = "inline-block";
   }
@@ -855,10 +1134,16 @@
   function resetProductForm() {
     document.getElementById("editItemId").value = "";
     document.getElementById("editItemInStock").value = "true";
-    document.getElementById("adminItemCat").value = "BAJAJ";
+    if (categories.length > 0) document.getElementById("adminItemCat").value = categories[0];
     document.getElementById("adminItemName").value = "";
     document.getElementById("adminItemPrice").value = "";
     document.getElementById("adminItemBulk").value = "";
+    document.getElementById("chkEnable200").checked = false;
+    document.getElementById("boxPrice200").style.display = "none";
+    document.getElementById("adminItemBulk200").value = "";
+    document.getElementById("chkEnable500").checked = false;
+    document.getElementById("boxPrice500").style.display = "none";
+    document.getElementById("adminItemBulk500").value = "";
     document.getElementById("itemFormTitle").innerText = "➕ Add New Item";
     document.getElementById("cancelEditBtn").style.display = "none";
   }
@@ -867,17 +1152,30 @@
   function populateYearDropdown() {
     const yearSelect = document.getElementById("reportYearFilter");
     const currentSelected = yearSelect.value;
-    const startYear = 2024;
+    const startYear = 2026;
     const endYear = 2060;
 
     yearSelect.innerHTML = `<option value="">-- Year Not Selected --</option>`;
-    for (let y = endYear; y >= startYear; y--) {
+    for (let y = startYear; y <= endYear; y++) {
       const opt = document.createElement("option");
       opt.value = y;
       opt.innerText = y;
       yearSelect.appendChild(opt);
     }
     if (currentSelected) yearSelect.value = currentSelected;
+  }
+
+  function setDefaultCurrentYearMonth() {
+    const now = new Date();
+    const currentYear = String(now.getFullYear());
+    const currentMonth = String(now.getMonth() + 1);
+    const yearSelect = document.getElementById("reportYearFilter");
+    const monthSelect = document.getElementById("reportMonthFilter");
+
+    if (!yearSelect.value && Number(currentYear) >= 2026 && Number(currentYear) <= 2060) {
+      yearSelect.value = currentYear;
+      monthSelect.value = currentMonth;
+    }
   }
 
   function persistSingleOrderUpdate(order) {
@@ -953,13 +1251,16 @@
     listEl.innerHTML = "";
     filteredOrders.forEach(order => {
       const card = document.createElement("div");
+      const isDelivered = order.status === "DELIVERED";
+      const isCancelled = order.status === "CANCELLED";
+
       let statusClass = "";
       let statusBadge = `<span class="status-badge status-pending">⏳ Pending Delivery</span>`;
 
-      if (order.status === "DELIVERED") {
+      if (isDelivered) {
         statusClass = "delivered";
-        statusBadge = `<span class="status-badge status-delivered">✅ Delivered (${order.deliveredDate})</span>`;
-      } else if (order.status === "CANCELLED") {
+        statusBadge = `<span class="status-badge status-delivered">✅ Delivered (${order.deliveredDate}) 🔒</span>`;
+      } else if (isCancelled) {
         statusClass = "cancelled";
         statusBadge = `<span class="status-badge status-cancelled">❌ Cancelled</span>`;
       }
@@ -984,18 +1285,25 @@
           Total: Rs. ${Number(order.grandTotal || 0).toLocaleString()}.00
         </div>
 
-        ${order.status === "CANCELLED" ? `
+        ${isCancelled ? `
           <div style="font-size:12.5px; color:#991b1b; background:#fee2e2; padding:6px 10px; border-radius:6px; margin-bottom:8px;">
             <strong>Cancel Reason:</strong> ${order.cancelReason}
           </div>
         ` : ""}
 
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
-          <label style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; cursor:pointer;">
-            <input type="checkbox" ${order.status === "DELIVERED" ? "checked" : ""} onchange="handleDeliveryCheckbox(${order.id}, this)" />
-            Order Delivered
-          </label>
-          <button type="button" class="btn-danger" onclick="openCancelModal(${order.id})">Cancel Order</button>
+          ${isDelivered ? `
+            <span style="font-size:12.5px; font-weight:700; color:#166534;">🔒 Delivered Confirmed (Locked)</span>
+          ` : `
+            <label style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:600; cursor:pointer;">
+              <input type="checkbox" onchange="handleDeliveryCheckbox(${order.id}, this)" />
+              Order Delivered
+            </label>
+          `}
+          <div style="display:flex; gap:6px;">
+            ${!isDelivered ? `<button type="button" class="btn-edit" style="background:#f59e0b;" onclick="openCancelModal(${order.id})">Cancel Order</button>` : ""}
+            <button type="button" class="btn-danger" onclick="deleteOrderRecord(${order.id})">🗑️ Delete</button>
+          </div>
         </div>
       `;
       listEl.appendChild(card);
@@ -1005,18 +1313,13 @@
   function handleDeliveryCheckbox(orderId, checkboxEl) {
     if (!isAdminLoggedIn) return;
     const order = customerOrders.find(o => o.id === orderId);
-    if (!order) return;
+    if (!order || order.status === "DELIVERED") return;
 
     if (checkboxEl.checked) {
       checkboxEl.checked = false;
       document.getElementById("deliveryOrderId").value = orderId;
       document.getElementById("deliveryDateInput").value = new Date().toISOString().split("T")[0];
       document.getElementById("deliveryModal").classList.add("show");
-    } else {
-      order.status = "PENDING";
-      order.deliveredDate = "";
-      persistSingleOrderUpdate(order);
-      renderOrdersReport();
     }
   }
 
@@ -1029,7 +1332,7 @@
       return;
     }
     const order = customerOrders.find(o => o.id === orderId);
-    if (order) {
+    if (order && order.status !== "DELIVERED") {
       order.status = "DELIVERED";
       order.deliveredDate = dateVal;
       order.cancelReason = "";
@@ -1046,8 +1349,9 @@
   function openCancelModal(orderId) {
     if (!isAdminLoggedIn) return;
     const order = customerOrders.find(o => o.id === orderId);
+    if (!order || order.status === "DELIVERED") return;
     document.getElementById("cancelOrderId").value = orderId;
-    document.getElementById("cancelReasonInput").value = order ? order.cancelReason : "";
+    document.getElementById("cancelReasonInput").value = order.cancelReason || "";
     document.getElementById("cancelOrderModal").classList.add("show");
   }
 
@@ -1060,7 +1364,7 @@
       return;
     }
     const order = customerOrders.find(o => o.id === orderId);
-    if (order) {
+    if (order && order.status !== "DELIVERED") {
       order.status = "CANCELLED";
       order.cancelReason = reason;
       order.deliveredDate = "";
@@ -1074,6 +1378,22 @@
     document.getElementById("cancelOrderModal").classList.remove("show");
   }
 
+  async function deleteOrderRecord(orderId) {
+    if (!isAdminLoggedIn) return;
+    if (!confirm("මෙම ඇණවුම (Order) සම්පූර්ණයෙන්ම මකා දැමීමට (Delete) අවශ්‍යද?")) return;
+
+    customerOrders = customerOrders.filter(o => o.id !== orderId);
+    saveOrdersToStorage();
+    if (db) {
+      try {
+        await db.ref("orders/" + orderId).remove();
+      } catch (e) {
+        console.error("Order delete error:", e);
+      }
+    }
+    renderOrdersReport();
+  }
+
   // ==================== ADMIN BACKUP & RESTORE ====================
   function exportBackupJSON() {
     if (!isAdminLoggedIn) {
@@ -1082,6 +1402,7 @@
     }
     const payload = {
       exportedAt: new Date().toISOString(),
+      categories,
       products,
       orders: customerOrders
     };
@@ -1122,12 +1443,22 @@
         if (!confirm("වත්මන් Items සහ Orders දත්ත Backup ගොනුවේ ඇති දත්ත වලින් ප්‍රතිස්ථාපනය (Restore) කිරීමට අවශ්‍යද?")) {
           return;
         }
-        products = data.products.map(p => ({ ...p, inStock: p.inStock !== false }));
+        if (Array.isArray(data.categories) && data.categories.length > 0) {
+          categories = data.categories;
+          saveCategoriesToStorage();
+        }
+        products = data.products.map(p => ({
+          ...p,
+          bulkPrice200: p.bulkPrice200 !== undefined ? p.bulkPrice200 : null,
+          bulkPrice500: p.bulkPrice500 !== undefined ? p.bulkPrice500 : null,
+          inStock: p.inStock !== false
+        }));
         customerOrders = data.orders;
         saveProductsToStorage();
         saveOrdersToStorage();
 
         if (db) {
+          await db.ref("categories").set(categories);
           await db.ref("products").set(products);
           const ordersMap = {};
           customerOrders.forEach(o => {
@@ -1137,6 +1468,7 @@
         }
 
         syncSelectedState();
+        renderCategoryUI();
         renderAdminItems();
         populateYearDropdown();
         renderOrdersReport();
@@ -1149,6 +1481,7 @@
     reader.readAsText(file);
   }
 
+  renderCategoryUI();
   renderItems();
 </script>
 
